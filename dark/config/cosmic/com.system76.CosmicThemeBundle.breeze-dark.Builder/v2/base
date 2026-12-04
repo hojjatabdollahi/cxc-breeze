@@ -89,7 +89,7 @@
         extremely_high_2: 0.6,
     ),
     icon_theme: "io.github.hojjatabdollahi.cxc-breeze-dark.icons",
-    cursor_theme: None,
+    cursor_theme: Some("io.github.hojjatabdollahi.cxc-breeze-dark.cursors"),
     font: (
         family: "Noto Sans",
         weight: Normal,

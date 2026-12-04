@@ -114,6 +114,18 @@ ALIASES = {
     "bluetooth-disabled-symbolic": "status/22/network-bluetooth.svg",
     "application-menu-symbolic": "actions/22/application-menu.svg",
 }
+APP_ALIASES = {
+    "com.system76.CosmicFiles": "system-file-manager",
+    "com.system76.CosmicTerm": "utilities-terminal",
+    "com.system76.CosmicEdit": "accessories-text-editor",
+    "com.system76.CosmicSettings": "systemsettings",
+    "com.system76.CosmicStore": "plasmadiscover",
+    "com.system76.CosmicMonitor": "utilities-system-monitor",
+    "com.system76.CosmicReader": "okular",
+    "com.system76.CosmicScreenshot": "spectacle",
+    "com.system76.CosmicViewer": "gwenview",
+    "com.system76.CosmicPlayer": "dragonplayer",
+}
 # Second names for the drawn icons in tools/icons.
 DRAWN_ALIASES = {
     "applications-accessibility-symbolic": "preferences-desktop-accessibility-symbolic",
@@ -135,4 +147,11 @@ for theme in sorted((Path(__file__).resolve().parent.parent).glob("*/data/icons/
         shutil.copyfile(icon, theme / "status/symbolic" / icon.name)
     for name, drawn in DRAWN_ALIASES.items():
         shutil.copyfile(theme / "status/symbolic" / f"{drawn}.svg", theme / "status/symbolic" / f"{name}.svg")
-    print(f"{theme.name}: {len(ALIASES)} aliases, {len(extra)} drawn")
+    copies = 0
+    for name, source in APP_ALIASES.items():
+        sizes = list(theme.glob(f"apps/*/{source}.svg"))
+        assert sizes, f"{theme.name} has no apps/*/{source}.svg"
+        for icon in sizes:
+            shutil.copyfile(icon, icon.with_name(f"{name}.svg"))
+        copies += len(sizes)
+    print(f"{theme.name}: {len(ALIASES)} aliases, {len(extra)} drawn, {len(APP_ALIASES)} app aliases ({copies} files)")
